@@ -53,20 +53,13 @@ return {
 			{ "<leader>gg", "<cmd>LazyGit<cr>", desc = "LazyGit" },
 		},
 	},
-	-- diffs.nvim
-	-- simple, syntax-aware diff views
+	-- codediff.nvim
+	-- side-by-side git review
 	{
-		"barrettruth/diffs.nvim",
-		lazy = false,
-		init = function()
-			vim.g.diffs = {
-				integrations = {
-					gitsigns = true,
-				},
-			}
-		end,
+		"esmuellert/codediff.nvim",
+		cmd = "CodeDiff",
 		keys = {
-			{ "<leader>gd", "<cmd>Diff review HEAD<cr>", desc = "Review git changes" },
+			{ "<leader>gd", "<cmd>CodeDiff HEAD<cr>", desc = "Review git changes" },
 		},
 	},
 }
