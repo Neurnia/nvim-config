@@ -17,9 +17,10 @@ return {
 		-- keymap for markdown-preview
 		keys = {
 			{
-				"<leader>cM",
+				"<leader>cp",
 				"<cmd>MarkdownPreviewToggle<cr>",
 				mode = { "n", "v" },
+				ft = "markdown",
 				desc = "Toggle markdown preview",
 			},
 		},

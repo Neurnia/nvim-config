@@ -18,6 +18,7 @@ return {
 				"markdown",
 				"markdown_inline",
 				"latex",
+				"typst",
 				"html",
 				"vim",
 				"regex",

@@ -38,6 +38,7 @@ return {
 				"lua_ls",
 				"clangd",
 				"texlab",
+				"tinymist",
 				"ltex_plus",
 				"qmlls",
 			},
@@ -136,6 +137,11 @@ return {
 					cmd = { system_qmlls },
 				})
 			end
+
+			-- tinymist for Typst
+			vim.lsp.config("tinymist", {
+				settings = { exportPdf = "onSave" },
+			})
 
 			-- NOTE: set up other LSPs here
 		end,
