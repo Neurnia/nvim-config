@@ -29,7 +29,6 @@ return {
 				markdown = { "prettierd" },
 				tex = { "latexindent" },
 				plaintex = { "latexindent" },
-				typst = { "typstyle" },
 
 				-- the config filetypes
 				yaml = { "prettierd" },
@@ -85,7 +84,6 @@ return {
 				"prettierd",
 				"stylua",
 				"taplo",
-				"typstyle",
 			},
 		},
 	},
