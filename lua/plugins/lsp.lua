@@ -51,10 +51,6 @@ return {
 	-- enables detailed configuration for LSPs
 	{
 		"neovim/nvim-lspconfig",
-		dependencies = {
-			-- compensate for the shortcomings of ltex in Neovim
-			"barreiroleo/ltex_extra.nvim",
-		},
 		config = function()
 			-- NOTE: config some nvim's builtin LSP-related things here
 			vim.diagnostic.config({
@@ -113,17 +109,18 @@ return {
 			})
 
 			-- LTeX+ for the English language
+			local ltex_files = ":" .. vim.fn.stdpath("config") .. "/ltex/ltex."
 			vim.lsp.config("ltex_plus", {
-				on_attach = function()
-					require("ltex_extra").setup({
-						path = vim.fn.stdpath("config") .. "/ltex",
-						load_langs = { "en-US" },
-					})
-				end,
+				init_options = {
+					ltex = { externalFiles = { managedByEditor = false } },
+				},
 				settings = {
 					ltex = {
-						language = "en-US",
+						language = "auto",
 						checkFrequency = "save",
+						dictionary = { ["en-US"] = { ltex_files .. "dictionary.en-US.txt" } },
+						disabledRules = { ["en-US"] = { ltex_files .. "disabledRules.en-US.txt" } },
+						hiddenFalsePositives = { ["en-US"] = { ltex_files .. "hiddenFalsePositives.en-US.txt" } },
 					},
 				},
 			})
