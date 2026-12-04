@@ -68,12 +68,22 @@ return {
 			"nvim-tree/nvim-web-devicons",
 		},
 		config = function()
-			require("bufferline").setup({})
+			require("bufferline").setup({
+				options = {
+					close_command = "confirm bdelete %d",
+				},
+			})
 		end,
 		keys = {
-			{ "<Tab>", "<cmd>BufferLineCycleNext<cr>", desc = "Next buffer" },
-			{ "<S-Tab>", "<cmd>BufferLineCyclePrev<cr>", desc = "Previous buffer" },
-			{ "<leader>bd", "<cmd>bdelete<cr>", desc = "Close buffer" },
+			{ "L", "<cmd>BufferLineCycleNext<cr>", desc = "Next buffer" },
+			{ "H", "<cmd>BufferLineCyclePrev<cr>", desc = "Previous buffer" },
+			{ "<leader>bb", "<cmd>e #<cr>", desc = "Switch to other buffer" },
+			{ "<leader>bd", "<cmd>bdelete<cr>", desc = "Delete buffer and window" },
+			{ "<leader>bj", "<cmd>BufferLinePick<cr>", desc = "Pick buffer" },
+			{ "<leader>bh", "<cmd>BufferLineCloseLeft<cr>", desc = "Delete buffers to the left" },
+			{ "<leader>bl", "<cmd>BufferLineCloseRight<cr>", desc = "Delete buffers to the right" },
+			{ "<leader>bp", "<cmd>BufferLineTogglePin<cr>", desc = "Toggle pin" },
+			{ "<leader>bP", "<cmd>BufferLineGroupClose ungrouped<cr>", desc = "Delete non-pinned buffers" },
 		},
 	},
 	-- noice.nvim
