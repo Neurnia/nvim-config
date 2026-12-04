@@ -53,9 +53,6 @@ return {
 		"neovim/nvim-lspconfig",
 		config = function()
 			-- NOTE: config some nvim's builtin LSP-related things here
-			vim.diagnostic.config({
-				virtual_lines = { current_line = true },
-			})
 
 			local keymaps = vim.api.nvim_create_augroup("lsp_keymaps", { clear = true })
 			vim.api.nvim_create_autocmd("LspAttach", {
@@ -182,5 +179,32 @@ return {
 				desc = "Show code actions ",
 			},
 		},
+	},
+	-- tiny-inline-diagnostic.nvim
+	-- inline diagnostic messages displayer with customizable styles and icons
+	{
+		"rachartier/tiny-inline-diagnostic.nvim",
+		event = "VeryLazy",
+		priority = 1000,
+		config = function()
+			require("tiny-inline-diagnostic").setup({
+				options = {
+					add_messages = { display_count = true },
+					multilines = { enabled = true },
+					show_source = { enabled = true },
+				},
+			})
+			vim.diagnostic.config({
+				virtual_text = false, -- Disable Neovim's default virtual text diagnostics
+				signs = {
+					text = {
+						[vim.diagnostic.severity.ERROR] = "●",
+						[vim.diagnostic.severity.WARN] = "●",
+						[vim.diagnostic.severity.INFO] = "●",
+						[vim.diagnostic.severity.HINT] = "●",
+					},
+				},
+			})
+		end,
 	},
 }
