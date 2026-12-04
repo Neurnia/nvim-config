@@ -8,3 +8,4 @@ vim.opt.shiftwidth = 4
 vim.opt.smartindent = true
 vim.opt.termguicolors = true
 vim.opt.foldenable = false
+vim.opt.showmode = false
