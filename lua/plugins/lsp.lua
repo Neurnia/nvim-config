@@ -39,7 +39,7 @@ return {
 				"clangd",
 				"texlab",
 				"tinymist",
-				"ltex_plus",
+				"harper_ls",
 				"qmlls",
 			},
 			automatic_enable = {
@@ -105,20 +105,10 @@ return {
 				},
 			})
 
-			-- LTeX+ for the English language
-			local ltex_files = ":" .. vim.fn.stdpath("config") .. "/ltex/ltex."
-			vim.lsp.config("ltex_plus", {
-				init_options = {
-					ltex = { externalFiles = { managedByEditor = false } },
-				},
+			-- Harper for the English language
+			vim.lsp.config("harper_ls", {
 				settings = {
-					ltex = {
-						language = "auto",
-						checkFrequency = "save",
-						dictionary = { ["en-US"] = { ltex_files .. "dictionary.en-US.txt" } },
-						disabledRules = { ["en-US"] = { ltex_files .. "disabledRules.en-US.txt" } },
-						hiddenFalsePositives = { ["en-US"] = { ltex_files .. "hiddenFalsePositives.en-US.txt" } },
-					},
+					["harper_ls"] = { isolateEnglish = true },
 				},
 			})
 

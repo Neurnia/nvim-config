@@ -1,1 +1,0 @@
-../ltex/ltex.dictionary.en-US.txt
