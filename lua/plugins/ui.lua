@@ -20,6 +20,8 @@ return {
 				{ "<leader>e", group = "explorer" },
 				{ "<leader>f", group = "find" },
 				{ "<leader>g", group = "git" },
+				{ "<leader>s", group = "search" },
+				{ "<leader>sn", group = "noice" },
 				{ "<leader>w", group = "windows" },
 				{ "<leader>x", group = "diagnostics" },
 				{ "gs", group = "surround" },
@@ -91,6 +93,13 @@ return {
 	{
 		"folke/noice.nvim",
 		event = "VeryLazy",
+		keys = {
+			{ "<leader>sna", "<cmd>Noice all<cr>", desc = "Show all messages" },
+			{ "<leader>snd", "<cmd>Noice dismiss<cr>", desc = "Dismiss messages" },
+			{ "<leader>snh", "<cmd>Noice history<cr>", desc = "Message history" },
+			{ "<leader>snl", "<cmd>Noice last<cr>", desc = "Last message" },
+			{ "<leader>snt", "<cmd>Noice pick<cr>", desc = "Search messages" },
+		},
 		opts = {
 			lsp = {
 				-- override markdown rendering so that **cmp** and other plugins use **Treesitter**

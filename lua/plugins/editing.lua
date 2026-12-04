@@ -125,16 +125,18 @@ return {
 		-- keymaps for grug-far
 		keys = {
 			{
-				"<leader>cR",
-				"<cmd>GrugFar<cr>",
-				mode = "n",
+				"<leader>sr",
+				function()
+					local ext = vim.bo.buftype == "" and vim.fn.expand("%:e")
+					require("grug-far").open({
+						transient = true,
+						prefills = {
+							filesFilter = ext and ext ~= "" and "*." .. ext or nil,
+						},
+					})
+				end,
+				mode = { "n", "x" },
 				desc = "Search and replace",
-			},
-			{
-				"<leader>cR",
-				"<cmd>GrugFarWithIn<cr>",
-				mode = "v",
-				desc = "Search and replace selected",
 			},
 		},
 	},

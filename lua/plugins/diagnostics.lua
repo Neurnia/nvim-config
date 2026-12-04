@@ -11,6 +11,7 @@ return {
 		opts = {},
 		-- keymaps for todo-comments
 		keys = {
+			{ "<leader>st", "<cmd>TodoFzfLua<cr>", desc = "Find todos" },
 			{
 				"]t",
 				function()
