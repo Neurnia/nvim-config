@@ -20,9 +20,9 @@ return {
 				{ "<leader>e", group = "explorer" },
 				{ "<leader>f", group = "find" },
 				{ "<leader>g", group = "git" },
-				{ "<leader>s", group = "surround" },
 				{ "<leader>w", group = "windows" },
 				{ "<leader>x", group = "diagnostics" },
+				{ "gs", group = "surround" },
 			},
 		},
 		keys = {

@@ -98,19 +98,23 @@ return {
 	-- mini.surround
 	-- surround actions
 	{
-		"echasnovski/mini.surround",
+		"nvim-mini/mini.surround",
 		version = "*",
 		opts = {
 			mappings = {
-				add = "<leader>sa", -- Add surrounding in Normal and Visual modes
-				delete = "<leader>sd", -- Delete surrounding
-				find = "<leader>sf", -- Find surrounding (to the right)
-				find_left = "<leader>sF", -- Find surrounding (to the left)
-				highlight = "<leader>sh", -- Highlight surrounding
-				replace = "<leader>sr", -- Replace surrounding
-				update_n_lines = "<leader>sn", -- Update `n_lines`
+				add = "gsa", -- Add surrounding in Normal and Visual modes
+				delete = "gsd", -- Delete surrounding
+				find = "gsf", -- Find surrounding (to the right)
+				find_left = "gsF", -- Find surrounding (to the left)
+				highlight = "gsh", -- Highlight surrounding
+				replace = "gsr", -- Replace surrounding
 			},
 		},
+		config = function(_, opts)
+			local surround = require("mini.surround")
+			surround.setup(opts)
+			vim.keymap.set("n", "gsn", surround.update_n_lines, { desc = "Update surround search range" })
+		end,
 	},
 	-- grug-far.nvim
 	-- find and replace plugin for neovim
