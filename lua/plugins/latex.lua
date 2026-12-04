@@ -2,9 +2,9 @@
 -- LaTeX editing, compilation, and PDF preview
 
 return {
+	-- VimTex
+	-- A modern Vim and neovim filetype plugin for LaTeX files.
 	{
-		-- VimTex
-		-- A modern Vim and neovim filetype plugin for LaTeX files.
 		"lervag/vimtex",
 		lazy = false,
 		init = function()
