@@ -3,10 +3,12 @@
 
 return {
 	-- fzf-lua
-	-- searchable git history
+	-- searchable git changes and history
 	{
 		"ibhagwan/fzf-lua",
 		keys = {
+			{ "<leader>gd", "<cmd>FzfLua git_diff<cr>", desc = "Git diff (files)" },
+			{ "<leader>gs", "<cmd>FzfLua git_status<cr>", desc = "Git status" },
 			{ "<leader>gl", "<cmd>FzfLua git_commits<cr>", desc = "Git log" },
 			{ "<leader>gL", "<cmd>FzfLua git_bcommits<cr>", desc = "Git log current file" },
 		},
@@ -21,13 +23,29 @@ return {
 			numhl = true,
 			on_attach = function(bufnr)
 				local gitsigns = require("gitsigns")
-				local function map(lhs, rhs, desc)
-					vim.keymap.set("n", lhs, rhs, { buffer = bufnr, desc = desc })
+				local function map(mode, lhs, rhs, desc)
+					vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc, silent = true })
 				end
 
-				map("<leader>gb", gitsigns.blame_line, "Git blame line")
-				map("<leader>gh", gitsigns.preview_hunk_inline, "Git preview hunk")
-				map("<leader>gs", gitsigns.stage_hunk, "Toggle git stage hunk")
+				map("n", "[h", function()
+					if vim.wo.diff then
+						vim.cmd.normal({ "[c", bang = true })
+					else
+						gitsigns.nav_hunk("prev")
+					end
+				end, "Previous hunk")
+				map("n", "]h", function()
+					if vim.wo.diff then
+						vim.cmd.normal({ "]c", bang = true })
+					else
+						gitsigns.nav_hunk("next")
+					end
+				end, "Next hunk")
+				map("n", "<leader>gb", gitsigns.blame_line, "Git blame line")
+				map("n", "<leader>ghd", gitsigns.diffthis, "Diff this file")
+				map("n", "<leader>ghp", gitsigns.preview_hunk_inline, "Preview hunk inline")
+				map({ "n", "x" }, "<leader>ghs", ":Gitsigns stage_hunk<cr>", "Toggle stage hunk")
+				map({ "o", "x" }, "ih", ":<c-u>Gitsigns select_hunk<cr>", "Select hunk")
 			end,
 		},
 	},
@@ -51,15 +69,6 @@ return {
 		-- order to load the plugin when the command is run for the first time
 		keys = {
 			{ "<leader>gg", "<cmd>LazyGit<cr>", desc = "LazyGit" },
-		},
-	},
-	-- codediff.nvim
-	-- side-by-side git review
-	{
-		"esmuellert/codediff.nvim",
-		cmd = "CodeDiff",
-		keys = {
-			{ "<leader>gd", "<cmd>CodeDiff HEAD<cr>", desc = "Review git changes" },
 		},
 	},
 }
