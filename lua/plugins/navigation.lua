@@ -26,9 +26,16 @@ return {
 		config = function(_, opts)
 			require("fzf-lua").setup(opts)
 		end,
+		-- stylua: ignore
 		keys = {
+			{ "<leader>fb", "<cmd>FzfLua buffers sort_lastused=true<cr>", desc = "Find buffers" },
+			{ "<leader>fB", "<cmd>FzfLua buffers show_unlisted=true show_quickfix=true<cr>", desc = "Find all buffers", },
+			{ "<leader>fc", function() require("fzf-lua").files({ cwd = vim.fn.stdpath("config") }) end, desc = "Find config files", },
 			{ "<leader>ff", "<cmd>FzfLua files<cr>", desc = "Find files" },
-			{ "<leader>fb", "<cmd>FzfLua buffers<cr>", desc = "Find buffers" },
+			{ "<leader>fg", "<cmd>FzfLua git_files<cr>", desc = "Find Git files" },
+			{ "<leader>fn", "<cmd>enew<cr>", desc = "New file" },
+			{ "<leader>fd", "<cmd>FzfLua zoxide<cr>", desc = "Jump to directory" },
+			{ "<leader>fr", "<cmd>FzfLua oldfiles<cr>", desc = "Find recent files" },
 			{ '<leader>s"', "<cmd>FzfLua registers<cr>", desc = "Registers" },
 			{ "<leader>s/", "<cmd>FzfLua search_history<cr>", desc = "Search history" },
 			{ "<leader>sa", "<cmd>FzfLua autocmds<cr>", desc = "Autocommands" },
@@ -49,41 +56,6 @@ return {
 			{ "<leader>sS", "<cmd>FzfLua lsp_live_workspace_symbols<cr>", desc = "Workspace symbols" },
 			{ "<leader>sW", "<cmd>FzfLua grep_cword<cr>", desc = "Grep word (cwd)" },
 			{ "<leader>sW", "<cmd>FzfLua grep_visual<cr>", mode = "x", desc = "Grep selection (cwd)" },
-		},
-	},
-	-- neovim-project
-	-- project discovery, switching, and per-project sessions
-	{
-		"coffebar/neovim-project",
-		lazy = false,
-		opts = {
-			projects = {
-				"~/Projects/*",
-				"~/.config/nvim",
-				"~/.config/quickshell",
-				"~/.local/share/chezmoi",
-			},
-			last_session_on_startup = false,
-			per_branch_sessions = false,
-			picker = {
-				type = "fzf-lua",
-				preview = {
-					enabled = true,
-					git_status = true,
-					git_fetch = false,
-				},
-			},
-		},
-		init = function()
-			vim.opt.sessionoptions:append("globals")
-		end,
-		dependencies = {
-			"nvim-lua/plenary.nvim",
-			"ibhagwan/fzf-lua",
-			"Shatur/neovim-session-manager",
-		},
-		keys = {
-			{ "<leader>fw", "<cmd>NeovimProjectDiscover<cr>", desc = "Find project workspace" },
 		},
 	},
 	-- yazi.nvim
