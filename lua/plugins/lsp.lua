@@ -51,23 +51,45 @@ return {
 	-- enables detailed configuration for LSPs
 	{
 		"neovim/nvim-lspconfig",
+		keys = {
+			{ "<leader>cl", "<cmd>checkhealth vim.lsp<cr>", desc = "LSP info" },
+		},
 		config = function()
 			-- NOTE: config some nvim's builtin LSP-related things here
+
+			-- Free the normal-mode gr prefix for the references picker.
+			for _, lhs in ipairs({ "gra", "gri", "grn", "grr", "grt", "grx" }) do
+				pcall(vim.keymap.del, "n", lhs)
+			end
 
 			local keymaps = vim.api.nvim_create_augroup("lsp_keymaps", { clear = true })
 			vim.api.nvim_create_autocmd("LspAttach", {
 				group = keymaps,
+				-- stylua: ignore
 				callback = function(args)
-					local function map(lhs, rhs, desc)
-						vim.keymap.set("n", lhs, rhs, { buffer = args.buf, desc = desc })
+					local function map(mode, lhs, rhs, desc, nowait)
+						vim.keymap.set(mode, lhs, rhs, { buffer = args.buf, desc = desc, nowait = nowait })
 					end
 
-					map("gd", vim.lsp.buf.definition, "Go to definition")
-					map("gD", vim.lsp.buf.declaration, "Go to declaration")
-					-- map("gi", vim.lsp.buf.implementation, "Go to implementation")
-					-- map("gr", vim.lsp.buf.references, "Show references")
-					map("K", vim.lsp.buf.hover, "Hover documentation")
-					map("<leader>cr", vim.lsp.buf.rename, "Rename symbol")
+					-- LSP keymaps
+					map( "n", "gd", "<cmd>FzfLua lsp_definitions jump1=true ignore_current_line=true<cr>", "Go to definition")
+					map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
+					map( "n", "gr", "<cmd>FzfLua lsp_references jump1=true ignore_current_line=true<cr>", "Show references", true)
+					map( "n", "gI", "<cmd>FzfLua lsp_implementations jump1=true ignore_current_line=true<cr>", "Go to implementation")
+					map( "n", "gy", "<cmd>FzfLua lsp_typedefs jump1=true ignore_current_line=true<cr>", "Go to type definition")
+					map("n", "K", vim.lsp.buf.hover, "Hover documentation")
+					map("n", "gK", vim.lsp.buf.signature_help, "Signature help")
+					map("n", "<leader>cr", vim.lsp.buf.rename, "Rename symbol")
+					map("n", "<leader>co", function()
+						vim.lsp.buf.code_action({
+							apply = true,
+							context = { only = { "source.organizeImports" }, diagnostics = {} },
+						})
+					end, "Organize imports")
+					map({ "n", "x" }, "<leader>cc", vim.lsp.codelens.run, "Run CodeLens")
+					map("n", "<leader>cC", function()
+						vim.lsp.codelens.enable(true, { bufnr = args.buf })
+					end, "Show CodeLens")
 				end,
 			})
 
@@ -146,55 +168,5 @@ return {
 				{ path = "${3rd}/luv/library", words = { "vim%.uv" } },
 			},
 		},
-	},
-	-- actions-preview.nvim
-	-- a brand new ui for code actions
-	{
-		"aznhe21/actions-preview.nvim",
-		dependencies = { "MunifTanjim/nui.nvim" },
-		opts = {
-			backend = { "nui" },
-			diff = {
-				algorithm = "patience",
-				ignore_whitespace = true,
-			},
-		},
-		keys = {
-			{
-				"<leader>ca",
-				function()
-					require("actions-preview").code_actions()
-				end,
-				mode = { "n", "v" },
-				desc = "Show code actions ",
-			},
-		},
-	},
-	-- tiny-inline-diagnostic.nvim
-	-- inline diagnostic messages displayer with customizable styles and icons
-	{
-		"rachartier/tiny-inline-diagnostic.nvim",
-		event = "VeryLazy",
-		priority = 1000,
-		config = function()
-			require("tiny-inline-diagnostic").setup({
-				options = {
-					add_messages = { display_count = true },
-					multilines = { enabled = true },
-					show_source = { enabled = true },
-				},
-			})
-			vim.diagnostic.config({
-				virtual_text = false, -- Disable Neovim's default virtual text diagnostics
-				signs = {
-					text = {
-						[vim.diagnostic.severity.ERROR] = "●",
-						[vim.diagnostic.severity.WARN] = "●",
-						[vim.diagnostic.severity.INFO] = "●",
-						[vim.diagnostic.severity.HINT] = "●",
-					},
-				},
-			})
-		end,
 	},
 }

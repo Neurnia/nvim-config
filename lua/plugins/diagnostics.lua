@@ -28,61 +28,57 @@ return {
 			},
 		},
 	},
-	-- trouble.nvim
-	-- efficiently view all the troubles
+	-- actions-preview.nvim
+	-- a brand new ui for code actions
 	{
-		"folke/trouble.nvim",
-		lazy = false,
+		"aznhe21/actions-preview.nvim",
+		dependencies = { "MunifTanjim/nui.nvim" },
 		opts = {
-			focus = true,
-			win = { type = "float" },
+			backend = { "nui" },
+			diff = {
+				algorithm = "patience",
+				ignore_whitespace = true,
+			},
 		},
-		config = function(_, opts)
-			require("trouble").setup(opts)
-		end,
 		keys = {
 			{
-				"<leader>xx",
+				"<leader>ca",
 				function()
-					require("trouble").toggle("diagnostics")
+					require("actions-preview").code_actions()
 				end,
-				desc = "Diagnostics (Trouble)",
-			},
-			{
-				"<leader>xX",
-				function()
-					require("trouble").toggle({ mode = "diagnostics", filter = { buf = 0 } })
-				end,
-				desc = "Buffer Diagnostics (Trouble)",
-			},
-			{
-				"<leader>cs",
-				function()
-					require("trouble").toggle({ mode = "symbols", focus = false })
-				end,
-				desc = "Symbols (Trouble)",
-			},
-			{
-				"<leader>cl",
-				function()
-					require("trouble").toggle({ mode = "lsp", focus = false, win = { position = "right" } })
-				end,
-				desc = "LSP Definitions / References / … (Trouble)",
-			},
-			{
-				"<leader>xL",
-				function()
-					require("trouble").toggle("loclist")
-				end,
-				desc = "Location List (Trouble)",
-			},
-			{
-				"<leader>xQ",
-				function()
-					require("trouble").toggle("qflist")
-				end,
-				desc = "Quickfix List (Trouble)",
+				mode = { "n", "v" },
+				desc = "Show code actions ",
 			},
 		},
+	},
+	-- tiny-inline-diagnostic.nvim
+	-- inline diagnostic messages displayer with customizable styles and icons
+	{
+		"rachartier/tiny-inline-diagnostic.nvim",
+		event = "VeryLazy",
+		priority = 1000,
+		keys = {
+			{ "<leader>cd", vim.diagnostic.open_float, desc = "Line diagnostics" },
+		},
+		config = function()
+			require("tiny-inline-diagnostic").setup({
+				options = {
+					add_messages = { display_count = true },
+					multilines = { enabled = true },
+					show_source = { enabled = true },
+				},
+			})
+			vim.diagnostic.config({
+				virtual_text = false, -- Disable Neovim's default virtual text diagnostics
+				signs = {
+					text = {
+						[vim.diagnostic.severity.ERROR] = "●",
+						[vim.diagnostic.severity.WARN] = "●",
+						[vim.diagnostic.severity.INFO] = "●",
+						[vim.diagnostic.severity.HINT] = "●",
+					},
+				},
+			})
+		end,
 	},
 }

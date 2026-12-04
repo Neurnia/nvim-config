@@ -19,6 +19,14 @@ return {
 				mode = "",
 				desc = "Format buffer",
 			},
+			{
+				"<leader>cF",
+				function()
+					require("conform").format({ formatters = { "injected" }, lsp_format = "never", timeout_ms = 3000 })
+				end,
+				mode = { "n", "x" },
+				desc = "Format injected languages",
+			},
 		},
 		-- This will provide type hinting with LuaLS
 		---@module "conform"

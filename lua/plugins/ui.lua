@@ -25,7 +25,6 @@ return {
 				{ "<leader>s", group = "search" },
 				{ "<leader>sn", group = "noice" },
 				{ "<leader>w", group = "windows" },
-				{ "<leader>x", group = "diagnostics" },
 				{ "gs", group = "surround" },
 			},
 		},
