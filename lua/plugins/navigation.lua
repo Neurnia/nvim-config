@@ -22,12 +22,17 @@ return {
 	-- fuzzy finding for files, text, buffers, and Neovim features
 	{
 		"ibhagwan/fzf-lua",
-		opts = {},
+		opts = {
+			previewers = {
+				codeaction = { diff_opts = { algorithm = "patience", ignore_whitespace = true } },
+			},
+		},
 		config = function(_, opts)
 			require("fzf-lua").setup(opts)
 		end,
 		-- stylua: ignore
 		keys = {
+			{ "<leader>ca", "<cmd>FzfLua lsp_code_actions silent=true<cr>", mode = { "n", "v" }, desc = "Show code actions" },
 			{ "<leader>fb", "<cmd>FzfLua buffers sort_lastused=true<cr>", desc = "Find buffers" },
 			{ "<leader>fB", "<cmd>FzfLua buffers show_unlisted=true show_quickfix=true<cr>", desc = "Find all buffers", },
 			{ "<leader>fc", function() require("fzf-lua").files({ cwd = vim.fn.stdpath("config") }) end, desc = "Find config files", },

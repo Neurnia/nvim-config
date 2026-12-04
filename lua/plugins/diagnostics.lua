@@ -28,29 +28,6 @@ return {
 			},
 		},
 	},
-	-- actions-preview.nvim
-	-- a brand new ui for code actions
-	{
-		"aznhe21/actions-preview.nvim",
-		dependencies = { "MunifTanjim/nui.nvim" },
-		opts = {
-			backend = { "nui" },
-			diff = {
-				algorithm = "patience",
-				ignore_whitespace = true,
-			},
-		},
-		keys = {
-			{
-				"<leader>ca",
-				function()
-					require("actions-preview").code_actions()
-				end,
-				mode = { "n", "v" },
-				desc = "Show code actions ",
-			},
-		},
-	},
 	-- tiny-inline-diagnostic.nvim
 	-- inline diagnostic messages displayer with customizable styles and icons
 	{
