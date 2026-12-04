@@ -52,6 +52,7 @@ return {
 			{ "<leader>sg", "<cmd>FzfLua live_grep<cr>", desc = "Live grep" },
 			{ "<leader>sh", "<cmd>FzfLua helptags<cr>", desc = "Help tags" },
 			{ "<leader>sH", "<cmd>FzfLua highlights<cr>", desc = "Highlight groups" },
+			{ "<leader>sk", "<cmd>FzfLua keymaps<cr>", desc = "keymaps" },
 			{ "<leader>sm", "<cmd>FzfLua marks<cr>", desc = "Marks" },
 			{ "<leader>sM", "<cmd>FzfLua man_pages<cr>", desc = "Man pages" },
 			{ "<leader>sp", "<cmd>FzfLua builtin<cr>", desc = "FzfLua pickers" },
