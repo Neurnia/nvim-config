@@ -155,7 +155,7 @@ return {
 			-- tinymist for Typst
 			vim.lsp.config("tinymist", {
 				settings = {
-					exportPdf = "onSave",
+					exportPdf = "never",
 					formatterMode = "typstyle",
 					formatterIndentSize = 4,
 				},
