@@ -25,18 +25,6 @@ return {
 			},
 		},
 	},
-	-- render-markdown.nvim
-	-- better markdown display
-	{
-		"MeanderingProgrammer/render-markdown.nvim",
-		dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" }, -- if you prefer nvim-web-devicons
-		---@module 'render-markdown'
-		---@type render.md.UserConfig
-		opts = {
-			completions = { blink = { enabled = true } },
-			latex = { enabled = false },
-		},
-	},
 	-- detailed config for markdown
 	{
 		"plasticboy/vim-markdown",

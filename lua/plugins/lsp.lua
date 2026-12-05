@@ -41,6 +41,7 @@ return {
 				"tinymist",
 				"harper_ls",
 				"qmlls",
+				"marksman",
 			},
 			automatic_enable = {
 				exclude = { "stylua" },
