@@ -39,6 +39,7 @@ return {
 				["）"] = ")",
 				["「"] = "{",
 				["」"] = "}",
+				["、"] = "\\",
 			}
 			vim.api.nvim_create_autocmd("InsertCharPre", {
 				group = group,
@@ -54,6 +55,7 @@ return {
 				local ls = require("luasnip")
 				ls.add_snippets("typst", {
 					ls.snippet("人民币", ls.text_node("¥")),
+					ls.snippet("顿号", ls.text_node("、")),
 					ls.snippet("括号", { ls.text_node("（"), ls.insert_node(1), ls.text_node("）") }),
 					ls.snippet("方括号", { ls.text_node("【"), ls.insert_node(1), ls.text_node("】") }),
 					ls.snippet("直角引号", { ls.text_node("「"), ls.insert_node(1), ls.text_node("」") }),
