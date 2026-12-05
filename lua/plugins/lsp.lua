@@ -24,7 +24,7 @@ return {
 		},
 	},
 	-- mason-lspconfig.nvim
-	-- connect mason and lspconfig to make a smoother LSP configurating experience
+	-- connect mason and lspconfig to make a smoother LSP configuring experience
 	{
 		"mason-org/mason-lspconfig.nvim",
 		dependencies = {
@@ -54,6 +54,13 @@ return {
 		"neovim/nvim-lspconfig",
 		keys = {
 			{ "<leader>cl", "<cmd>checkhealth vim.lsp<cr>", desc = "LSP info" },
+			{
+				"<leader>uh",
+				function()
+					vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+				end,
+				desc = "Toggle inlay hints",
+			},
 		},
 		config = function()
 			-- NOTE: config some nvim's builtin LSP-related things here

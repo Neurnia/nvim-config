@@ -24,6 +24,7 @@ return {
 				{ "<leader>gh", group = "hunks" },
 				{ "<leader>s", group = "search" },
 				{ "<leader>sn", group = "noice" },
+				{ "<leader>u", group = "ui toggles" },
 				{ "<leader>w", group = "windows" },
 				{ "gs", group = "surround" },
 			},
